@@ -22,17 +22,19 @@ y = data["left"]
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
 
-# Replace these with your exact Model c hyperparameters!
+# Model c (momentum applies only to sgd, so it does not affect adam)
 pipeline = Pipeline([
     ("scaler", StandardScaler()),
     ("mlp", MLPClassifier(
-        hidden_layer_sizes=(64, 32),
-        max_iter=2000,
+        hidden_layer_sizes=(32, 16),
+        max_iter=1000,
         activation="relu",
         solver="adam",
-        learning_rate_init=0.001,
+        learning_rate_init=0.005,
         tol=0.0001,
-        random_state=5
+        random_state=5,
+        momentum=0.9,
+        n_iter_no_change=500
     ))
 ])
 
